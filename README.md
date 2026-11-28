@@ -1,16 +1,19 @@
-# React + Vite
+# SeriesHub (React)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+אפליקציית קטלוג סדרות ב־React שבה אפשר לראות את הסדרות, לסנן סדרות משודרות, למיין לפי שנת התחלה, לשמור סדרות, ולפתוח רשימת עונות ופרקים עם כפתור הצבעה.
 
-Currently, two official plugins are available:
+## איך מריצים את הפרויקט
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+npm install
+npm run dev
 
-## React Compiler
+## שאלות ותשובות
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 1. בתקלה #3 הקונסול הראה שהמשתנה votes כן גדל. למה המסך לא השתנה, ומה useState עושה אחרת?
+משתנה רגיל (`let votes`) לא מחובר למנגנון הרינדור של React, ולכן כשמשנים אותו המסך לא מתעדכן אוטומטית, וגם בכל רינדור מחדש הוא מתאפס ל־0. `useState` שומר את הערך בין רינדורים ומחזיר פונקציית עדכון שמבקשת מ־React לרנדר מחדש את הרכיב ולהציג את המספר החדש על המסך.
 
-## Expanding the Oxlint configuration
+### 2. איזה key בחרתם ב־SeriesList, ולמה לא כדאי להשתמש במיקום של הסדרה במערך (index)?
+בחרתי ב־`item.id` בתור `key`, כי לכל סדרה יש `id` ייחודי שלא משתנה. אם משתמשים ב־`index`, המיקום של הסדרה יכול להשתנות בזמן סינון או מיון, וזה עלול לבלבל את React ולגרום ל־state של כרטיסים להישאר על הסדרה הלא נכונה.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### 3. בחלק C3 — למה מיינתם עותק, ומה היה קורה למערך series אם הייתם ממיינים אותו עצמו?
+הפעולה `sort` משנה את המערך המקורי עצמו, ולא מחזירה מערך חדש. אם היינו ממיינים את `series` ישירות, הסדר המקורי של הסדרות היה נהרס לכל אורך האפליקציה ולא היה אפשר לחזור אליו. כשמיינים עותק (`[...filteredSeries].sort(...)`), המערך המקורי נשאר בלי שינוי.
