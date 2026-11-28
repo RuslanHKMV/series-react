@@ -1,10 +1,11 @@
-function Header({ platform, count }) 
+function Header({ platform, count,savedCount}) 
 {
   return (
     <header className="header">
       <h1 className="header__logo">{platform}</h1>
       <p className="header__count">
         {count} סדרות בקטלוג
+        {savedCount !== undefined && ` · ★ שמורות: ${savedCount}`}
       </p>
     </header>
   );
